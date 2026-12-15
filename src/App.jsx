@@ -30,16 +30,18 @@ import {
   Sun,
   Moon,
   HelpCircle,
+  ChevronLeft,
   ChevronRight,
+  Minimize2,
   Terminal,
 } from 'lucide-react';
 
 // ============================================================================
 // 1. CONSTANTS, NODE ARCHETYPES & ROUTING STRATEGIES
 // ============================================================================
-const NODE_WIDTH = 252;
-const NODE_HEIGHT = 138;
-const PORT_OFFSET_Y = 69;
+const NODE_WIDTH = 256;
+const NODE_HEIGHT = 144;
+const PORT_OFFSET_Y = 72;
 
 const ROUTING_STRATEGIES = [
   {
@@ -218,8 +220,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'trigger',
         title: 'Zendesk / Intercom Webhook',
         provider: 'Webhook / Event Bus',
-        x: 60,
-        y: 165,
+        x: 40,
+        y: 40,
         temperature: 0.0,
         timeout: 5000,
         baseTokens: 140,
@@ -233,8 +235,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'guardrail',
         title: 'Intent & PII Guardrail',
         provider: 'Policy Guardrail v2',
-        x: 365,
-        y: 165,
+        x: 346,
+        y: 40,
         temperature: 0.0,
         timeout: 4000,
         baseTokens: 320,
@@ -248,8 +250,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'rag',
         title: 'Vector Docs & Runbook RAG',
         provider: 'Pinecone RAG v3',
-        x: 670,
-        y: 75,
+        x: 652,
+        y: 40,
         temperature: 0.1,
         timeout: 8000,
         baseTokens: 1120,
@@ -263,8 +265,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'llm',
         title: 'Gemini / Claude Synthesizer',
         provider: 'Gemini 2.5 Pro',
-        x: 985,
-        y: 165,
+        x: 186,
+        y: 242,
         temperature: 0.25,
         timeout: 15000,
         baseTokens: 1680,
@@ -278,8 +280,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'action',
         title: 'Zendesk + Slack Escalation',
         provider: 'Slack / CRM Connector',
-        x: 1295,
-        y: 165,
+        x: 506,
+        y: 242,
         temperature: 0.0,
         timeout: 6000,
         baseTokens: 260,
@@ -327,8 +329,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'trigger',
         title: 'Demo Form Inbound',
         provider: 'Webhook / Event Bus',
-        x: 60,
-        y: 170,
+        x: 40,
+        y: 40,
         temperature: 0.0,
         timeout: 5000,
         baseTokens: 110,
@@ -342,8 +344,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'tool',
         title: 'Company & Tech-Stack Tool',
         provider: 'REST / GraphQL Tool',
-        x: 365,
-        y: 170,
+        x: 346,
+        y: 40,
         temperature: 0.0,
         timeout: 9000,
         baseTokens: 780,
@@ -357,8 +359,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'llm',
         title: 'ICP Fit & Intent Scoring LLM',
         provider: 'Claude 3.7 Sonnet',
-        x: 675,
-        y: 170,
+        x: 652,
+        y: 40,
         temperature: 0.2,
         timeout: 14000,
         baseTokens: 1340,
@@ -372,8 +374,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'guardrail',
         title: 'ICP Score >= 80 Split',
         provider: 'Policy Guardrail v2',
-        x: 985,
-        y: 170,
+        x: 186,
+        y: 242,
         temperature: 0.0,
         timeout: 4000,
         baseTokens: 240,
@@ -387,8 +389,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'action',
         title: 'HubSpot + Founder Alert',
         provider: 'Slack / CRM Connector',
-        x: 1295,
-        y: 170,
+        x: 506,
+        y: 242,
         temperature: 0.1,
         timeout: 7000,
         baseTokens: 310,
@@ -435,8 +437,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'trigger',
         title: 'GitHub PR Opened Webhook',
         provider: 'Webhook / Event Bus',
-        x: 60,
-        y: 170,
+        x: 40,
+        y: 40,
         temperature: 0.0,
         timeout: 5000,
         baseTokens: 190,
@@ -450,8 +452,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'tool',
         title: 'AST Diff & Dependency Parser',
         provider: 'REST / GraphQL Tool',
-        x: 365,
-        y: 80,
+        x: 346,
+        y: 40,
         temperature: 0.0,
         timeout: 8000,
         baseTokens: 890,
@@ -465,8 +467,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'guardrail',
         title: 'OWASP & Secret Scanner',
         provider: 'Policy Guardrail v2',
-        x: 365,
-        y: 265,
+        x: 652,
+        y: 40,
         temperature: 0.0,
         timeout: 6000,
         baseTokens: 540,
@@ -480,8 +482,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'llm',
         title: 'Dual-LLM Architecture Reviewer',
         provider: 'Gemini 2.5 Pro',
-        x: 740,
-        y: 170,
+        x: 186,
+        y: 242,
         temperature: 0.15,
         timeout: 18000,
         baseTokens: 2150,
@@ -495,8 +497,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'action',
         title: 'GitHub PR Review Comment',
         provider: 'Slack / CRM Connector',
-        x: 1090,
-        y: 170,
+        x: 506,
+        y: 242,
         temperature: 0.0,
         timeout: 7000,
         baseTokens: 340,
@@ -544,8 +546,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'trigger',
         title: 'PDF Upload / AP Inbox',
         provider: 'Webhook / Event Bus',
-        x: 60,
-        y: 170,
+        x: 40,
+        y: 40,
         temperature: 0.0,
         timeout: 5000,
         baseTokens: 130,
@@ -559,8 +561,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'tool',
         title: 'Multimodal OCR Vision Node',
         provider: 'Gemini 2.5 Flash',
-        x: 365,
-        y: 170,
+        x: 346,
+        y: 40,
         temperature: 0.0,
         timeout: 12000,
         baseTokens: 1290,
@@ -574,8 +576,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'llm',
         title: 'Structured JSON Extractor',
         provider: 'Gemini 2.5 Pro',
-        x: 675,
-        y: 170,
+        x: 652,
+        y: 40,
         temperature: 0.0,
         timeout: 12000,
         baseTokens: 1150,
@@ -589,8 +591,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'approval',
         title: 'ERP 3-Way Match & Gate',
         provider: 'Human-in-the-Loop Gate',
-        x: 985,
-        y: 170,
+        x: 186,
+        y: 242,
         temperature: 0.0,
         timeout: 20000,
         baseTokens: 320,
@@ -604,8 +606,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'action',
         title: 'NetSuite + Google Sheets Sync',
         provider: 'Slack / CRM Connector',
-        x: 1295,
-        y: 170,
+        x: 506,
+        y: 242,
         temperature: 0.0,
         timeout: 7000,
         baseTokens: 250,
@@ -652,8 +654,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'trigger',
         title: 'VIP Shopper Concierge Query',
         provider: 'Webhook / Event Bus',
-        x: 60,
-        y: 170,
+        x: 120,
+        y: 40,
         temperature: 0.0,
         timeout: 5000,
         baseTokens: 120,
@@ -667,8 +669,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'rag',
         title: 'Catalog Semantic & Stock RAG',
         provider: 'Pinecone RAG v3',
-        x: 380,
-        y: 170,
+        x: 460,
+        y: 40,
         temperature: 0.1,
         timeout: 8000,
         baseTokens: 1040,
@@ -682,8 +684,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'llm',
         title: 'Atelier Stylist Recommender',
         provider: 'Claude 3.7 Sonnet',
-        x: 710,
-        y: 170,
+        x: 120,
+        y: 242,
         temperature: 0.45,
         timeout: 14000,
         baseTokens: 1590,
@@ -697,8 +699,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'action',
         title: 'Pre-Filled Bag & Cart Builder',
         provider: 'Slack / CRM Connector',
-        x: 1050,
-        y: 170,
+        x: 460,
+        y: 242,
         temperature: 0.0,
         timeout: 6000,
         baseTokens: 280,
@@ -744,8 +746,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'trigger',
         title: 'Cron 08:00 AM Scheduler',
         provider: 'Webhook / Event Bus',
-        x: 60,
-        y: 170,
+        x: 120,
+        y: 40,
         temperature: 0.0,
         timeout: 5000,
         baseTokens: 95,
@@ -759,8 +761,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'tool',
         title: 'Gmail, Calendar & Metrics API',
         provider: 'REST / GraphQL Tool',
-        x: 380,
-        y: 170,
+        x: 460,
+        y: 40,
         temperature: 0.0,
         timeout: 10000,
         baseTokens: 1380,
@@ -774,8 +776,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'llm',
         title: 'Executive Summary Agent',
         provider: 'Gemini 2.5 Pro',
-        x: 710,
-        y: 170,
+        x: 120,
+        y: 242,
         temperature: 0.25,
         timeout: 15000,
         baseTokens: 1740,
@@ -789,8 +791,8 @@ const WORKFLOW_TEMPLATES = [
         kind: 'action',
         title: 'Slack DM + Notion Daily Brief',
         provider: 'Slack / CRM Connector',
-        x: 1050,
-        y: 170,
+        x: 460,
+        y: 242,
         temperature: 0.0,
         timeout: 6000,
         baseTokens: 290,
@@ -809,7 +811,7 @@ const WORKFLOW_TEMPLATES = [
 ];
 
 // ============================================================================
-// 3. HELPER UTILITIES (TOPOLOGICAL ORDER, BEZIER GEOMETRY, WEB AUDIO, OUTPUTS)
+// 3. HELPER UTILITIES (TOPOLOGICAL ORDER, 2-ROW LAYOUT, BEZIER GEOMETRY)
 // ============================================================================
 function getTopologicalOrder(nodes, edges) {
   const inDegree = new Map();
@@ -825,16 +827,18 @@ function getTopologicalOrder(nodes, edges) {
     }
   });
 
-  const byX = (a, b) => {
+  const byFlowOrder = (a, b) => {
     const na = nodes.find((n) => n.id === a);
     const nb = nodes.find((n) => n.id === b);
+    const rowDiff = Math.round(((na?.y ?? 0) - (nb?.y ?? 0)) / 90);
+    if (rowDiff !== 0) return rowDiff;
     return (na?.x ?? 0) - (nb?.x ?? 0);
   };
 
   const queue = nodes
     .filter((n) => (inDegree.get(n.id) || 0) === 0)
     .map((n) => n.id)
-    .sort(byX);
+    .sort(byFlowOrder);
 
   const ordered = [];
   const visited = new Set();
@@ -845,7 +849,7 @@ function getTopologicalOrder(nodes, edges) {
     visited.add(curr);
     ordered.push(curr);
 
-    const neighbors = (adj.get(curr) || []).slice().sort(byX);
+    const neighbors = (adj.get(curr) || []).slice().sort(byFlowOrder);
     neighbors.forEach((nxt) => {
       inDegree.set(nxt, (inDegree.get(nxt) || 1) - 1);
       if ((inDegree.get(nxt) || 0) <= 0 && !visited.has(nxt)) {
@@ -856,7 +860,7 @@ function getTopologicalOrder(nodes, edges) {
 
   nodes
     .slice()
-    .sort((a, b) => a.x - b.x)
+    .sort((a, b) => byFlowOrder(a.id, b.id))
     .forEach((n) => {
       if (!visited.has(n.id)) ordered.push(n.id);
     });
@@ -864,8 +868,63 @@ function getTopologicalOrder(nodes, edges) {
   return ordered;
 }
 
+function computeBalancedTwoRowNodes(nodes, edges) {
+  if (!nodes || nodes.length === 0) return [];
+  const orderedIds = getTopologicalOrder(nodes, edges);
+  const total = orderedIds.length;
+  const topCount = total <= 2 ? total : Math.ceil(total / 2);
+  const bottomCount = Math.max(0, total - topCount);
+
+  const colGap = 50;
+  const rowGap = 58;
+  const topY = 40;
+  const bottomY = topY + NODE_HEIGHT + rowGap;
+
+  const topSpan = topCount * NODE_WIDTH + Math.max(0, topCount - 1) * colGap;
+  const bottomSpan =
+    bottomCount * NODE_WIDTH + Math.max(0, bottomCount - 1) * colGap;
+  const maxSpan = Math.max(topSpan, bottomSpan);
+
+  const topStartX = 40 + Math.round((maxSpan - topSpan) / 2);
+  const bottomStartX = 40 + Math.round((maxSpan - bottomSpan) / 2);
+
+  return nodes.map((node) => {
+    const idx = orderedIds.indexOf(node.id);
+    const pos = idx >= 0 ? idx : 0;
+    if (pos < topCount) {
+      return {
+        ...node,
+        x: topStartX + pos * (NODE_WIDTH + colGap),
+        y: topY,
+      };
+    }
+    const bIdx = pos - topCount;
+    return {
+      ...node,
+      x: bottomStartX + bIdx * (NODE_WIDTH + colGap),
+      y: bottomY,
+    };
+  });
+}
+
 function getBezierGeometry(x1, y1, x2, y2) {
-  const dx = Math.max(72, Math.abs(x2 - x1) * 0.48);
+  if (x2 < x1 - 40 && Math.abs(y2 - y1) > 70) {
+    const midY = (y1 + y2) / 2;
+    const cx1 = x1 + 68;
+    const cy1 = y1 + (midY - y1) * 0.72;
+    const cx2 = x2 - 68;
+    const cy2 = y2 - (y2 - midY) * 0.72;
+    const path = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+    return {
+      path,
+      p0: { x: x1, y: y1 },
+      p1: { x: cx1, y: cy1 },
+      p2: { x: cx2, y: cy2 },
+      p3: { x: x2, y: y2 },
+    };
+  }
+
+  const dx = Math.max(68, Math.abs(x2 - x1) * 0.45);
   const cx1 = x1 + dx;
   const cy1 = y1;
   const cx2 = x2 - dx;
@@ -1008,10 +1067,11 @@ function playSubtleNodeChime(audioCtxRef, isFinal = false) {
 // 4. MAIN APPLICATION COMPONENT — FLOWFORGE AI
 // ============================================================================
 export default function App() {
-  // Persistent Theme ('dark' default obsidian studio, 'light' client demo mode)
+  // Default strictly to high-contrast Obsidian Dark Mode
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('flowforge_theme_v1') || 'dark';
+      const stored = localStorage.getItem('flowforge_theme_v2');
+      return stored === 'light' ? 'light' : 'dark';
     } catch {
       return 'dark';
     }
@@ -1020,16 +1080,16 @@ export default function App() {
   // Persistent Active Template ID
   const [activeTemplateId, setActiveTemplateId] = useState(() => {
     try {
-      return localStorage.getItem('flowforge_tpl_v1') || WORKFLOW_TEMPLATES[0].id;
+      return localStorage.getItem('flowforge_tpl_v2') || WORKFLOW_TEMPLATES[0].id;
     } catch {
       return WORKFLOW_TEMPLATES[0].id;
     }
   });
 
-  // Persistent Graph State per Template (nodes + edges)
+  // Persistent Graph State per Template (v2 2-row balanced coordinates)
   const [savedGraphs, setSavedGraphs] = useState(() => {
     try {
-      const raw = localStorage.getItem('flowforge_graphs_v1');
+      const raw = localStorage.getItem('flowforge_graphs_v2');
       return raw ? JSON.parse(raw) : {};
     } catch {
       return {};
@@ -1055,7 +1115,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('flowforge_theme_v1', theme);
+      localStorage.setItem('flowforge_theme_v2', theme);
     } catch {
       // Ignore
     }
@@ -1063,7 +1123,7 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem('flowforge_tpl_v1', activeTemplateId);
+      localStorage.setItem('flowforge_tpl_v2', activeTemplateId);
     } catch {
       // Ignore
     }
@@ -1076,7 +1136,7 @@ export default function App() {
         [activeTemplateId]: { nodes, edges },
       };
       try {
-        localStorage.setItem('flowforge_graphs_v1', JSON.stringify(next));
+        localStorage.setItem('flowforge_graphs_v2', JSON.stringify(next));
       } catch {
         // Ignore
       }
@@ -1093,10 +1153,91 @@ export default function App() {
     [routingStrategyId]
   );
 
-  // Canvas Viewport Pan & Zoom (`50%` to `150%`)
-  const [zoom, setZoom] = useState(0.92);
-  const [pan, setPan] = useState({ x: 36, y: 48 });
+  // Collapsible Sidebars & One-Click Focus View for Demo Recording
+  const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [rightCollapsed, setRightCollapsed] = useState(false);
+  const isFocusView = leftCollapsed && rightCollapsed;
+
+  // Live Canvas Viewport Dimensions & Bounding-Box Fit State
+  const [zoom, setZoom] = useState(0.95);
+  const [pan, setPan] = useState({ x: 40, y: 56 });
   const canvasRef = useRef(null);
+  const [canvasSize, setCanvasSize] = useState({ width: 920, height: 620 });
+
+  // Right Panel Tabs & Mobile Responsive Tab Switcher
+  const [rightTab, setRightTab] = useState('sandbox');
+  const [mobileView, setMobileView] = useState('canvas');
+
+  useEffect(() => {
+    const el = canvasRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w > 0 && h > 0) {
+        setCanvasSize((prev) =>
+          prev.width === w && prev.height === h ? prev : { width: w, height: h }
+        );
+      }
+    };
+
+    measure();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => measure());
+      ro.observe(el);
+      return () => ro.disconnect();
+    }
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [leftCollapsed, rightCollapsed, mobileView]);
+
+  // True Bounding-Box Fit Helper (centers all nodes with 40px padding at 85%-100% scale on desktop/tablet)
+  const fitNodesInViewport = useCallback(
+    (targetNodes, overrideW = null, overrideH = null) => {
+      if (!targetNodes || targetNodes.length === 0) return;
+      const el = canvasRef.current;
+      const vw = overrideW || el?.clientWidth || canvasSize.width || 920;
+      const vh = overrideH || el?.clientHeight || canvasSize.height || 620;
+
+      const minX = Math.min(...targetNodes.map((n) => n.x)) - 32;
+      const minY = Math.min(...targetNodes.map((n) => n.y)) - 12;
+      const maxX = Math.max(...targetNodes.map((n) => n.x + NODE_WIDTH)) + 32;
+      const maxY = Math.max(...targetNodes.map((n) => n.y + NODE_HEIGHT)) + 12;
+
+      const contentW = Math.max(260, maxX - minX);
+      const contentH = Math.max(180, maxY - minY);
+
+      const pad = 40;
+      const topHudOffset = 34;
+      const availW = Math.max(220, vw - pad * 2);
+      const availH = Math.max(200, vh - pad * 2 - topHudOffset);
+
+      const rawScale = Math.min(availW / contentW, availH / contentH);
+      const minReadable = vw >= 720 ? 0.85 : 0.55;
+      const nextZoom = Number(
+        Math.max(minReadable, Math.min(1.0, rawScale)).toFixed(2)
+      );
+
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
+      const nextPanX = Math.round(vw / 2 - centerX * nextZoom);
+      const nextPanY = Math.round((vh + topHudOffset) / 2 - centerY * nextZoom);
+
+      setZoom(nextZoom);
+      setPan({ x: nextPanX, y: nextPanY });
+    },
+    [canvasSize.width, canvasSize.height]
+  );
+
+  // Center initial template graph on first mount once canvas width/height is measured
+  const didInitialFitRef = useRef(false);
+  useEffect(() => {
+    if (!didInitialFitRef.current && canvasSize.width > 100) {
+      didInitialFitRef.current = true;
+      fitNodesInViewport(nodes, canvasSize.width, canvasSize.height);
+    }
+  }, [canvasSize.width, canvasSize.height, nodes, fitNodesInViewport]);
 
   // Selected Node & Edge
   const [selectedNodeId, setSelectedNodeId] = useState('n4');
@@ -1134,10 +1275,6 @@ export default function App() {
   // Web Audio Chime (Muted by default)
   const [soundEnabled, setSoundEnabled] = useState(false);
   const audioCtxRef = useRef(null);
-
-  // Right Panel Tabs & Mobile Responsive Tab Switcher
-  const [rightTab, setRightTab] = useState('sandbox');
-  const [mobileView, setMobileView] = useState('canvas');
 
   // Live Agent Test Sandbox Chat State
   const [sandboxInput, setSandboxInput] = useState(
@@ -1190,13 +1327,28 @@ export default function App() {
       },
     ]);
     setMobileView('canvas');
+    requestAnimationFrame(() => fitNodesInViewport(nextNodes));
   };
 
   const handleRestoreTemplateDefaults = () => {
     resetExecutionState();
-    setNodes(activeTemplate.nodes);
+    const freshNodes = computeBalancedTwoRowNodes(
+      activeTemplate.nodes,
+      activeTemplate.edges
+    );
+    setNodes(freshNodes);
     setEdges(activeTemplate.edges);
-    setSelectedNodeId(activeTemplate.nodes[0]?.id || null);
+    setSelectedNodeId(freshNodes[0]?.id || null);
+    requestAnimationFrame(() => fitNodesInViewport(freshNodes));
+  };
+
+  const handleToggleFocusView = () => {
+    const nextFocus = !isFocusView;
+    setLeftCollapsed(nextFocus);
+    setRightCollapsed(nextFocus);
+    setTimeout(() => {
+      fitNodesInViewport(nodes);
+    }, 40);
   };
 
   const pipelineEstimates = useMemo(() => {
@@ -1350,19 +1502,20 @@ export default function App() {
 
   const handleAddNodeFromPalette = (paletteItem) => {
     const newId = `node-${Date.now().toString(36)}`;
-    const maxX = nodes.reduce((m, n) => Math.max(m, n.x), 80);
-    const avgY =
-      nodes.length > 0
-        ? Math.round(nodes.reduce((s, n) => s + n.y, 0) / nodes.length)
-        : 170;
+    const bottomRowNodes = nodes.filter((n) => n.y >= 180);
+    const targetRowNodes =
+      bottomRowNodes.length > 0 ? bottomRowNodes : nodes;
+    const rightmost = targetRowNodes
+      .slice()
+      .sort((a, b) => b.x - a.x)[0];
 
     const newNode = {
       id: newId,
       kind: paletteItem.kind,
       title: paletteItem.label,
       provider: paletteItem.provider,
-      x: maxX + 305,
-      y: avgY + (nodes.length % 2 === 0 ? -35 : 45),
+      x: rightmost ? rightmost.x + NODE_WIDTH + 50 : 40,
+      y: rightmost ? rightmost.y : 40,
       temperature: paletteItem.defaultTemp,
       timeout: paletteItem.defaultTimeout,
       baseTokens: paletteItem.defaultTokens,
@@ -1371,20 +1524,25 @@ export default function App() {
       systemPrompt: paletteItem.defaultPrompt,
     };
 
-    setNodes((prev) => [...prev, newNode]);
-    if (nodes.length > 0) {
-      const rightmost = nodes.slice().sort((a, b) => b.x - a.x)[0];
-      setEdges((prev) => [
-        ...prev,
-        {
-          id: `e-${rightmost.id}-${newId}-${Date.now()}`,
-          source: rightmost.id,
-          target: newId,
-        },
-      ]);
-    }
+    const nextNodes = [...nodes, newNode];
+    const nextEdges =
+      nodes.length > 0
+        ? [
+            ...edges,
+            {
+              id: `e-${(rightmost || nodes[nodes.length - 1]).id}-${newId}-${Date.now()}`,
+              source: (rightmost || nodes[nodes.length - 1]).id,
+              target: newId,
+            },
+          ]
+        : edges;
+
+    const arranged = computeBalancedTwoRowNodes(nextNodes, nextEdges);
+    setNodes(arranged);
+    setEdges(nextEdges);
     setSelectedNodeId(newId);
     setMobileView('canvas');
+    requestAnimationFrame(() => fitNodesInViewport(arranged));
   };
 
   const handleDeleteNode = (nodeId) => {
@@ -1398,33 +1556,9 @@ export default function App() {
   };
 
   const handleAutoLayoutFit = () => {
-    const orderedIds = getTopologicalOrder(nodes, edges);
-    const colWidth = 305;
-    const nextNodes = nodes.map((n) => {
-      const idx = orderedIds.indexOf(n.id);
-      const col = idx >= 0 ? idx : 0;
-      const rowOffset = col % 2 === 1 ? 34 : -24;
-      return {
-        ...n,
-        x: 60 + col * colWidth,
-        y: 165 + rowOffset,
-      };
-    });
-    setNodes(nextNodes);
-
-    if (canvasRef.current && nextNodes.length > 0) {
-      const rect = canvasRef.current.getBoundingClientRect();
-      const totalWorldW = Math.max(600, nextNodes.length * colWidth + 140);
-      const fitZoom = Math.max(
-        0.55,
-        Math.min(1.0, (rect.width - 48) / totalWorldW)
-      );
-      setZoom(Number(fitZoom.toFixed(2)));
-      setPan({ x: 28, y: Math.max(24, (rect.height - 320 * fitZoom) / 2) });
-    } else {
-      setZoom(0.88);
-      setPan({ x: 32, y: 48 });
-    }
+    const balanced = computeBalancedTwoRowNodes(nodes, edges);
+    setNodes(balanced);
+    requestAnimationFrame(() => fitNodesInViewport(balanced));
   };
 
   // ==========================================================================
@@ -1668,13 +1802,13 @@ export default function App() {
         subPanel: 'bg-[#121826] border-slate-800',
         mutedText: 'text-slate-400',
         canvasBg: '#07090E',
-        dotColor: 'rgba(148, 163, 184, 0.16)',
+        dotColor: 'rgba(148, 163, 184, 0.18)',
         nodeCard:
-          'bg-[#0D111A]/95 border-slate-700/80 shadow-[0_14px_34px_rgba(0,0,0,0.55)]',
-        nodeSelected: 'border-indigo-500 ring-2 ring-indigo-500/30',
+          'bg-[#0F1420]/95 border-slate-700/90 shadow-[0_16px_38px_rgba(0,0,0,0.65)] backdrop-blur-md',
+        nodeSelected: 'border-indigo-400 ring-2 ring-indigo-500/40',
         inputBg:
           'bg-[#07090E] border-slate-700/90 text-slate-100 placeholder-slate-500',
-        hoverItem: 'hover:bg-slate-800/70',
+        hoverItem: 'hover:bg-slate-800/75',
       }
     : {
         shell: 'bg-[#F8FAFC] text-slate-900',
@@ -1767,25 +1901,52 @@ export default function App() {
     >
       {/* TOP EXECUTIVE HEADER & LIVE TELEMETRY BAR */}
       <header
-        className={`shrink-0 border-b px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 z-30 ${ui.panel}`}
+        className={`shrink-0 border-b px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 z-30 ${ui.panel}`}
       >
-        {/* Brand Identity */}
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25">
-            <Workflow className="w-5 h-5" />
+        {/* Brand Identity & Left Sidebar Collapse Toggle */}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <button
+            type="button"
+            onClick={() => {
+              setLeftCollapsed((c) => !c);
+              setTimeout(() => fitNodesInViewport(nodes), 40);
+            }}
+            title={
+              leftCollapsed
+                ? 'Expand Left Sidebar (Templates & Nodes)'
+                : 'Collapse Left Sidebar'
+            }
+            aria-label="Toggle Left Sidebar"
+            className={`hidden lg:inline-flex items-center gap-0.5 px-2 py-1.5 rounded-md border text-xs font-mono transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+          >
+            {leftCollapsed ? (
+              <>
+                <span>»</span>
+                <ChevronRight className="w-3.5 h-3.5 text-indigo-400" />
+              </>
+            ) : (
+              <>
+                <ChevronLeft className="w-3.5 h-3.5 text-indigo-400" />
+                <span>«</span>
+              </>
+            )}
+          </button>
+
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 via-indigo-600 to-sky-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 shrink-0">
+            <Workflow className="w-4 h-4" />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="font-semibold tracking-tight text-sm sm:text-base">
+              <span className="font-semibold tracking-tight text-sm sm:text-[15px] whitespace-nowrap">
                 FlowForge AI
               </span>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 whitespace-nowrap">
                 <Sparkles className="w-2.5 h-2.5" />
                 Enterprise Studio
               </span>
             </div>
             <p
-              className={`text-[11px] truncate max-w-[200px] sm:max-w-xs ${ui.mutedText}`}
+              className={`text-[11px] truncate max-w-[190px] sm:max-w-[260px] ${ui.mutedText}`}
             >
               {activeTemplate.title}
             </p>
@@ -1794,27 +1955,27 @@ export default function App() {
 
         {/* Executive Telemetry Strip */}
         <div
-          className={`hidden xl:flex items-center gap-5 px-4 py-1.5 rounded-lg border text-xs ${ui.subPanel}`}
+          className={`hidden 2xl:flex items-center gap-4 px-3.5 py-1.5 rounded-lg border text-xs shrink-0 ${ui.subPanel}`}
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Activity className="w-3.5 h-3.5 text-indigo-400" />
-            <span className={ui.mutedText}>Total Executions:</span>
+            <span className={ui.mutedText}>Runs:</span>
             <span className="font-mono font-semibold">
               {totalExecutions.toLocaleString()}
             </span>
           </div>
           <div className="h-3.5 w-px bg-slate-700/50" />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-sky-400" />
-            <span className={ui.mutedText}>Avg Latency:</span>
+            <span className={ui.mutedText}>Latency:</span>
             <span className="font-mono font-semibold text-sky-400">
               {pipelineEstimates.latency}ms
             </span>
           </div>
           <div className="h-3.5 w-px bg-slate-700/50" />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5 text-amber-400" />
-            <span className={ui.mutedText}>Est. Cost / Run:</span>
+            <span className={ui.mutedText}>Cost:</span>
             <span className="font-mono font-semibold text-amber-400">
               ${pipelineEstimates.cost.toFixed(4)}
             </span>
@@ -1822,16 +1983,15 @@ export default function App() {
           <div className="h-3.5 w-px bg-slate-700/50" />
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className={ui.mutedText}>Success Rate:</span>
             <span className="font-mono font-semibold text-emerald-400">
               99.4%
             </span>
           </div>
         </div>
 
-        {/* Execution Controls, Routing Selector & Theme/Guide Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden md:flex items-center gap-1.5">
+        {/* Execution Controls, Focus View, Fit, Routing Selector & Theme Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <div className="hidden md:flex items-center gap-1.5 shrink-0">
             <Sliders className={`w-3.5 h-3.5 ${ui.mutedText}`} />
             <select
               value={routingStrategyId}
@@ -1841,7 +2001,7 @@ export default function App() {
             >
               {ROUTING_STRATEGIES.map((s) => (
                 <option key={s.id} value={s.id}>
-                  Routing: {s.label}
+                  Routing: {s.shortLabel}
                 </option>
               ))}
             </select>
@@ -1849,9 +2009,33 @@ export default function App() {
 
           <button
             type="button"
+            onClick={handleAutoLayoutFit}
+            title="Auto-Layout 2-Row Flow & Fit Viewport"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+          >
+            <Maximize2 className="w-3.5 h-3.5 text-sky-400" />
+            <span>Fit</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleToggleFocusView}
+            title="Collapse or restore both sidebars for distraction-free screen recording"
+            className={`hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium shrink-0 transition-colors ${
+              isFocusView
+                ? 'bg-sky-500/20 border-sky-400/60 text-sky-300'
+                : `${ui.subPanel} ${ui.hoverItem}`
+            }`}
+          >
+            <Minimize2 className="w-3.5 h-3.5 text-sky-400" />
+            <span>{isFocusView ? 'Exit Focus' : 'Focus View'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => runFullWorkflow()}
             disabled={isRunning}
-            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-xs font-medium shadow-sm shadow-indigo-600/30 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white text-xs font-semibold shadow-sm shadow-indigo-600/35 shrink-0 transition-colors"
           >
             {isRunning ? (
               <>
@@ -1871,7 +2055,7 @@ export default function App() {
             onClick={handleStepExecution}
             disabled={isRunning}
             title="Step through one node at a time"
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-medium disabled:opacity-50 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-medium disabled:opacity-50 shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
           >
             <StepForward className="w-3.5 h-3.5 text-sky-400" />
             <span className="hidden sm:inline">Step</span>
@@ -1881,7 +2065,7 @@ export default function App() {
             type="button"
             onClick={resetExecutionState}
             title="Reset execution telemetry"
-            className={`p-1.5 rounded-md border transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+            className={`p-1.5 rounded-md border shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -1889,7 +2073,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setExportModalOpen(true)}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+            className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border text-xs font-medium shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
           >
             <Code2 className="w-3.5 h-3.5 text-indigo-400" />
             <span>Export JSON</span>
@@ -1903,7 +2087,7 @@ export default function App() {
                 ? 'Node chime enabled (click to mute)'
                 : 'Node chime muted (click to unmute)'
             }
-            className={`px-2 py-1.5 rounded-md border text-[11px] font-mono transition-colors ${
+            className={`hidden sm:inline-flex px-2 py-1.5 rounded-md border text-[11px] font-mono shrink-0 transition-colors ${
               soundEnabled
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'
                 : `${ui.subPanel} ${ui.mutedText}`
@@ -1921,7 +2105,7 @@ export default function App() {
                 ? 'Switch to Studio Light Mode'
                 : 'Switch to Obsidian Dark Mode'
             }
-            className={`p-1.5 rounded-md border transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+            className={`p-1.5 rounded-md border shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
           >
             {isDark ? (
               <Sun className="w-3.5 h-3.5 text-amber-400" />
@@ -1935,9 +2119,36 @@ export default function App() {
             onClick={() => setGuideModalOpen(true)}
             aria-label="Open Quick Guide"
             title="Quick Guide"
-            className={`p-1.5 rounded-md border transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+            className={`p-1.5 rounded-md border shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
           >
             <HelpCircle className="w-3.5 h-3.5 text-sky-400" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setRightCollapsed((c) => !c);
+              setTimeout(() => fitNodesInViewport(nodes), 40);
+            }}
+            title={
+              rightCollapsed
+                ? 'Expand Right Panel (Sandbox & Inspector)'
+                : 'Collapse Right Panel'
+            }
+            aria-label="Toggle Right Panel"
+            className={`hidden lg:inline-flex items-center gap-0.5 px-2 py-1.5 rounded-md border text-xs font-mono shrink-0 transition-colors ${ui.subPanel} ${ui.hoverItem}`}
+          >
+            {rightCollapsed ? (
+              <>
+                <ChevronLeft className="w-3.5 h-3.5 text-indigo-400" />
+                <span>«</span>
+              </>
+            ) : (
+              <>
+                <span>»</span>
+                <ChevronRight className="w-3.5 h-3.5 text-indigo-400" />
+              </>
+            )}
           </button>
         </div>
       </header>
@@ -1977,7 +2188,9 @@ export default function App() {
         <aside
           className={`${
             mobileView === 'palette' ? 'flex w-full' : 'hidden'
-          } lg:flex lg:w-72 xl:w-80 shrink-0 flex-col border-r overflow-hidden ${ui.panel}`}
+          } ${
+            leftCollapsed ? 'lg:hidden' : 'lg:flex lg:w-72 xl:w-76'
+          } shrink-0 flex-col border-r overflow-hidden ${ui.panel}`}
         >
           {/* Enterprise Workflow Templates Section */}
           <div className="p-3.5 border-b border-slate-800/40 flex flex-col max-h-[54%]">
@@ -2098,19 +2311,19 @@ export default function App() {
         >
           {/* Top-Left Canvas Routing & Port Instruction Pill */}
           <div
-            className={`absolute top-3 left-3 z-20 px-3 py-1.5 rounded-lg border backdrop-blur-md flex flex-wrap items-center gap-2 text-[11px] ${ui.panel}`}
+            className={`hidden sm:flex absolute top-3 left-3 z-20 px-3 py-1.5 rounded-lg border backdrop-blur-md items-center gap-2 text-[11px] pointer-events-none ${ui.panel}`}
           >
-            <span className="inline-flex items-center gap-1.5 font-medium text-indigo-400">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-indigo-400">
               <Sparkles className="w-3.5 h-3.5" />
               {routingStrategy.label}
             </span>
-            <span className={`hidden sm:inline ${ui.mutedText}`}>
-              • Drag nodes to arrange • Drag right port → left port to link
+            <span className={ui.mutedText}>
+              • Drag nodes • Wire right → left port
             </span>
           </div>
 
           {/* Mobile Quick Routing Switcher */}
-          <div className="md:hidden absolute top-14 left-3 z-20">
+          <div className="md:hidden absolute top-3 left-3 z-20">
             <select
               value={routingStrategyId}
               onChange={(e) => setRoutingStrategyId(e.target.value)}
@@ -2355,11 +2568,11 @@ export default function App() {
                     onClick={(e) => handleCompleteInputWire(e, node)}
                     title="Input Port (drop or click to connect)"
                     aria-label={`Input port for ${node.title}`}
-                    className={`-left-2.5 top-[61px] absolute w-5 h-5 rounded-full border-2 flex items-center justify-center transition-transform hover:scale-125 ${
+                    className={`-left-2.5 top-[62px] absolute w-5 h-5 rounded-full border-2 flex items-center justify-center transition-transform hover:scale-125 ${
                       connectingState && connectingState.sourceId !== node.id
                         ? 'bg-sky-400 border-white animate-pulse'
                         : isDark
-                        ? 'bg-[#0D111A] border-slate-500 hover:border-sky-400'
+                        ? 'bg-[#0F1420] border-slate-500 hover:border-sky-400'
                         : 'bg-white border-slate-400 hover:border-indigo-600'
                     }`}
                   >
@@ -2373,9 +2586,9 @@ export default function App() {
                     onClick={(e) => handleStartOutputWire(e, node)}
                     title="Output Port (drag or click to wire to next node)"
                     aria-label={`Output port for ${node.title}`}
-                    className={`-right-2.5 top-[61px] absolute w-5 h-5 rounded-full border-2 flex items-center justify-center transition-transform hover:scale-125 ${
+                    className={`-right-2.5 top-[62px] absolute w-5 h-5 rounded-full border-2 flex items-center justify-center transition-transform hover:scale-125 ${
                       isDark
-                        ? 'bg-[#0D111A] border-indigo-400 hover:bg-indigo-500'
+                        ? 'bg-[#0F1420] border-indigo-400 hover:bg-indigo-500'
                         : 'bg-white border-indigo-600 hover:bg-indigo-600'
                     }`}
                   >
@@ -2385,7 +2598,7 @@ export default function App() {
                   {/* Node Header: Provider Badge + Live Status Pill */}
                   <div className="flex items-center justify-between gap-1.5">
                     <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-medium truncate max-w-[144px] ${getNodeAccentBadge(
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium truncate max-w-[146px] ${getNodeAccentBadge(
                         paletteMeta.accent
                       )}`}
                     >
@@ -2401,35 +2614,35 @@ export default function App() {
                     ) : state === 'success' ? (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/35">
                         <Check className="w-2.5 h-2.5" />
-                        Success {live.latency}ms
+                        {live.latency}ms
                       </span>
                     ) : (
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-mono border ${ui.subPanel} ${ui.mutedText}`}
                       >
-                        Idle
+                        {metrics.latency}ms
                       </span>
                     )}
                   </div>
 
                   {/* Node Title */}
                   <div className="my-1">
-                    <h3 className="text-xs font-semibold leading-snug truncate">
+                    <h3 className="text-[13px] font-bold tracking-tight leading-snug truncate">
                       {node.title}
                     </h3>
                     <p
-                      className={`text-[10px] truncate mt-0.5 ${ui.mutedText}`}
+                      className={`text-[11px] truncate mt-0.5 ${ui.mutedText}`}
                     >
                       {node.systemPrompt}
                     </p>
                   </div>
 
                   {/* Node Footer: Token Usage, Est. Cost & Quick Delete */}
-                  <div className="pt-1.5 border-t border-slate-700/35 flex items-center justify-between text-[10px] font-mono">
+                  <div className="pt-1.5 border-t border-slate-700/40 flex items-center justify-between text-[11px] font-mono">
                     <span className={ui.mutedText}>
                       {(live?.tokens ?? metrics.tokens).toLocaleString()} tok
                     </span>
-                    <span className="text-amber-400 font-medium">
+                    <span className="text-amber-400 font-semibold">
                       ${(live?.cost ?? metrics.cost).toFixed(4)}
                     </span>
                     {nodes.length > 1 && (
@@ -2443,7 +2656,7 @@ export default function App() {
                         aria-label={`Delete ${node.title}`}
                         className="text-slate-500 hover:text-rose-400 transition-colors"
                       >
-                        <Trash2 className="w-3 h-3" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     )}
                   </div>
@@ -2459,7 +2672,9 @@ export default function App() {
             mobileView === 'sandbox' || mobileView === 'inspector'
               ? 'flex w-full'
               : 'hidden'
-          } lg:flex lg:w-96 xl:w-[410px] shrink-0 flex-col border-l overflow-hidden ${ui.panel}`}
+          } ${
+            rightCollapsed ? 'lg:hidden' : 'lg:flex lg:w-96 xl:w-[400px]'
+          } shrink-0 flex-col border-l overflow-hidden ${ui.panel}`}
         >
           {/* Right Panel Tab Switcher */}
           <div className="p-2 border-b border-slate-800/40 grid grid-cols-3 gap-1 text-xs font-medium">
